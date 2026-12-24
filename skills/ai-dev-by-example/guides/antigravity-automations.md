@@ -24,17 +24,7 @@ An automation is a task that Antigravity repeats for you. You write the task onc
 
 ## Real examples
 
-### 1. Know which pull requests need you
-
-You lead a small team. Each morning you open many tabs to see who is waiting for you.
-
-```text
-/automation every weekday at 9:30am, list the open pull requests in this repository that are waiting for my review or have failing checks. Put the oldest first.
-```
-
-You start the day with one short list.
-
-### 2. Keep an Android app up to date
+### 1. Keep an Android app up to date
 
 Your app's libraries get old, and nobody remembers to look.
 
@@ -44,7 +34,7 @@ Your app's libraries get old, and nobody remembers to look.
 
 The last sentence matters. It keeps this task a report, not an edit.
 
-### 3. Find broken tests before your team does
+### 2. Find broken tests before your team does
 
 ```text
 /automation every night at 11pm, run the unit tests. If any fail, name each failed test and explain the likely cause. Do not fix anything.
