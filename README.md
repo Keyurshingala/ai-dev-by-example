@@ -27,6 +27,7 @@ For example, this one line makes Antigravity check your pull requests every week
 | [Limit what Claude's commands can touch](skills/ai-dev-by-example/guides/claude-code-sandbox.md) | Claude Code | Put a fence around the shell commands Claude runs, so a mistake stays inside your project folder. | 2026-12-24 | Not yet |
 | [Use Codex inside your own scripts](skills/ai-dev-by-example/guides/codex-exec.md) | Codex | Run Codex as one terminal command, so scripts and other tools can use its answer. | 2026-12-24 | Not yet |
 | [Use a GitHub App without storing its private key](skills/ai-dev-by-example/guides/github-app-without-private-key.md) | GitHub | Let a GitHub Actions workflow act as your GitHub App, with no private key saved in secrets. | 2026-12-24 | Not yet |
+| [Let Copilot chain tool calls with code](skills/ai-dev-by-example/guides/github-copilot-programmatic-tool-calling.md) | GitHub Copilot | Copilot writes and runs a short script to make several tool calls in one turn, which saves time and tokens. | 2026-12-24 | Not yet |
 <!-- guides:end -->
 
 **Checked** is the last day we compared the page with the official docs. **Tried** is the day a person ran the examples.
