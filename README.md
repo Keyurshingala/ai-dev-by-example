@@ -8,14 +8,6 @@
 
 AI coding tools change every week, and their docs are long. Each page here says what a feature does, shows 2 or 3 real examples, and links to the official docs.
 
-For example, this one line makes Antigravity check your pull requests every weekday morning:
-
-```text
-/automation every weekday at 9:30am, list the open pull requests in this repository that are waiting for my review or have failing checks. Put the oldest first.
-```
-
-[Read that page](skills/ai-dev-by-example/guides/antigravity-automations.md), or pick another one below.
-
 ## Guides
 
 <!-- guides:start -->
