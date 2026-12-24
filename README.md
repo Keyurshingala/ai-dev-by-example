@@ -38,7 +38,7 @@ This works with Claude Code, Codex, Antigravity, Cursor and other tools that sup
 
 ## Help
 
-Found a mistake, or want a feature explained? [Open an issue](https://github.com/Keyurshingala/ai-dev-by-example/issues/new). If someone already asked for it, add a 👍 to that issue.
+Found a mistake, or want a feature explained? [Open an issue](https://github.com/Keyurshingala/ai-dev-by-example/issues/new). If it is already in [the list of issues](https://github.com/Keyurshingala/ai-dev-by-example/issues), add a 👍 there.
 
 ## Star history
 
