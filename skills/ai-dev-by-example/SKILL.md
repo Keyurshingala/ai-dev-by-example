@@ -1,6 +1,6 @@
 ---
 name: ai-dev-by-example
-description: "Short guides to new features in AI coding tools, each checked against the official docs, with examples to copy. Use when someone asks about one of these tools or wants to set up one of its features, because the feature may be newer than your training data. Covers: Antigravity, Claude API, Claude Code, Codex, GitHub, GitHub Copilot."
+description: "Short guides to new features in AI coding tools, each checked against the official docs, with examples to copy. Use when someone asks about one of these tools or wants to set up one of its features, because the feature may be newer than your training data. Covers: Antigravity, Claude API, Claude Code, Codex, GitHub, GitHub Copilot, Vercel."
 ---
 
 # AI Dev by Example
@@ -22,4 +22,5 @@ If the feature is not in the table, say so and check the official docs. Do not g
 | Codex | Use Codex inside your own scripts: Run Codex as one terminal command, so scripts and other tools can use its answer. | [guides/codex-exec.md](guides/codex-exec.md) |
 | GitHub | Use a GitHub App without storing its private key: Let a GitHub Actions workflow act as your GitHub App, with no private key saved in secrets. | [guides/github-app-without-private-key.md](guides/github-app-without-private-key.md) |
 | GitHub Copilot | Let Copilot chain tool calls with code: Copilot writes and runs a short script to make several tool calls in one turn, which saves time and tokens. | [guides/github-copilot-programmatic-tool-calling.md](guides/github-copilot-programmatic-tool-calling.md) |
+| Vercel | Read and change drive files without a sandbox: Read, upload, and update files in an agent storage drive directly, without keeping a sandbox virtual machine running. | [guides/vercel-drives-files.md](guides/vercel-drives-files.md) |
 <!-- guides:end -->

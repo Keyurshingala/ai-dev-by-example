@@ -20,6 +20,7 @@ AI coding tools change every week, and their docs are long. Each page here says 
 | [Use Codex inside your own scripts](skills/ai-dev-by-example/guides/codex-exec.md) | Codex | Run Codex as one terminal command, so scripts and other tools can use its answer. | 2026-12-24 | Not yet |
 | [Use a GitHub App without storing its private key](skills/ai-dev-by-example/guides/github-app-without-private-key.md) | GitHub | Let a GitHub Actions workflow act as your GitHub App, with no private key saved in secrets. | 2026-12-24 | Not yet |
 | [Let Copilot chain tool calls with code](skills/ai-dev-by-example/guides/github-copilot-programmatic-tool-calling.md) | GitHub Copilot | Copilot writes and runs a short script to make several tool calls in one turn, which saves time and tokens. | 2026-12-24 | Not yet |
+| [Read and change drive files without a sandbox](skills/ai-dev-by-example/guides/vercel-drives-files.md) | Vercel | Read, upload, and update files in an agent storage drive directly, without keeping a sandbox virtual machine running. | 2026-12-24 | Not yet |
 <!-- guides:end -->
 
 **Checked** is the last day we compared the page with the official docs. **Tried** is the day the examples were run.
