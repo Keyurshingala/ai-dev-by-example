@@ -1,6 +1,6 @@
 # Lessons
 
-Short lessons from Keyurshingala's reviews. The daily agent reads this file before it writes a page.
+Short lessons from Keyurshingala's reviews. Read this file before writing a page.
 
 - A new lesson takes effect only after its pull request is merged.
 - Keep at most 30 lessons. Merge lessons that say the same thing.
