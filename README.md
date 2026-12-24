@@ -45,16 +45,17 @@ This works with Claude Code, Codex, Antigravity, Cursor and other tools that sup
 
 ## How a page is made
 
-1. Every morning, an AI agent reads the official changelogs listed in [sources.json](sources.json).
-2. It picks one useful feature and reads the official docs for it. If the docs don't explain the feature yet, it waits.
-3. It writes one short page, or updates an old one.
-4. A person reviews the page before it is published.
+1. Every morning, an AI agent reads the new entries on 50 official pages, such as changelogs and release notes. They are listed in [sources.json](sources.json).
+2. It looks at what readers ask for in this repository's issues, and saves a short summary in [audience.json](audience.json). The summary has no names or personal data.
+3. It picks one useful feature and reads the official docs for it. If the docs don't explain the feature yet, it waits.
+4. It writes one short page, or updates an old one.
+5. A person reviews the page before it is published. The agent saves what it learns from the review in [LESSONS.md](LESSONS.md), and a person approves each lesson too.
 
-The agent's full instructions are in [AGENTS.md](AGENTS.md).
+Readers help to choose the topic, but only the official docs decide what is true. The agent's full instructions are in [AGENTS.md](AGENTS.md).
 
 ## Help
 
-Found a mistake, or want a feature explained? [Open an issue](https://github.com/Keyurshingala/ai-dev-by-example/issues/new).
+Found a mistake, or want a feature explained? [Open an issue](https://github.com/Keyurshingala/ai-dev-by-example/issues/new). If someone already asked for it, add a 👍 to that issue, because the agent counts reactions.
 
 ## Star history
 

@@ -9,7 +9,7 @@ import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "skills" / "ai-dev-by-example"
@@ -58,7 +58,27 @@ def sentences(body):
                 yield sentence
 
 
-def check_guide(path, hosts):
+def github_repo(link):
+    """The owner/repo of a github.com link in small letters, or None."""
+    url = urlparse(link)
+    parts = unquote(url.path).split("/")[1:]
+    if url.hostname != "github.com" or len(parts) < 2 or not all(parts[:2]):
+        return None
+    if "." in parts or ".." in parts:  # a browser would open a different repository
+        return None
+    return "/".join(parts[:2]).lower()
+
+
+def is_official(link, hosts, repos):
+    url = urlparse(link)
+    if url.scheme != "https" or "\\" in unquote(link):
+        return False
+    if url.hostname == "github.com":  # anyone can publish there, so check the repository
+        return github_repo(link) in repos
+    return url.hostname in hosts
+
+
+def check_guide(path, hosts, repos):
     meta, body = split_front_matter(path.read_text(encoding="utf-8"))
     errors = [f"front matter needs `{field}`" for field in FIELDS if not meta.get(field)]
     if errors:
@@ -90,9 +110,8 @@ def check_guide(path, hosts):
     if not links:
         errors.append("the Official docs section needs at least one link")
     for link in links + [meta["doc"]]:
-        url = urlparse(link)
-        if url.scheme != "https" or url.hostname not in hosts:
-            errors.append(f"not an official site in sources.json: {link}")
+        if not is_official(link, hosts, repos):
+            errors.append(f"not an official site or GitHub repository in sources.json: {link}")
 
     plain = list(sentences(body))
     counts = [len(sentence.split()) for sentence in plain]
@@ -110,7 +129,15 @@ def check_guide(path, hosts):
 
 def check_sources(data):
     errors = []
+    if {"github.com", "www.github.com"} & set(data["official_hosts"]):
+        errors.append("sources.json: remove github.com from official_hosts, only the repositories in sources are official")
+    seen = set()
     for source in data["sources"]:
+        for field in ("name", "url"):
+            key = (field, source[field].strip().lower().rstrip("/"))
+            if key in seen:
+                errors.append(f"sources.json: this {field} appears twice: {source[field]}")
+            seen.add(key)
         if not source["url"].startswith("https://") or not is_date(source["last_checked"]):
             errors.append(f"sources.json: check the url and last_checked of {source['name']}")
     return errors
@@ -128,9 +155,11 @@ def main():
     check_only = "--check" in sys.argv[1:]
     data = json.loads(SOURCES.read_text(encoding="utf-8"))
     problems = check_sources(data)
+    hosts = set(data["official_hosts"])
+    repos = {github_repo(source["url"]) for source in data["sources"]} - {None}
     guides = []
     for path in sorted((SKILL_DIR / "guides").glob("*.md")):
-        meta, errors = check_guide(path, set(data["official_hosts"]))
+        meta, errors = check_guide(path, hosts, repos)
         problems += [f"{path.name}: {error}" for error in errors]
         guides.append((path.name, meta))
     if problems:
