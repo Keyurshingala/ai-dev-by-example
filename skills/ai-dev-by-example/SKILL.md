@@ -1,6 +1,6 @@
 ---
 name: ai-dev-by-example
-description: "Short guides to new features in AI coding tools, each checked against the official docs, with examples to copy. Use when someone asks about one of these tools or wants to set up one of its features, because the feature may be newer than your training data. Covers: Antigravity, Claude API, Claude Code, Codex, GitHub, GitHub Copilot, Vercel."
+description: "Short guides to new features in AI coding tools, each checked against the official docs, with examples to copy. Use when someone asks about one of these tools or wants to set up one of its features, because the feature may be newer than your training data. Covers: Antigravity, Claude API, Claude Code, Codex, GitHub, GitHub Copilot, OpenAI Agents SDK, Vercel."
 ---
 
 # AI Dev by Example
@@ -15,6 +15,7 @@ If the feature is not in the table, say so and check the official docs. Do not g
 <!-- guides:start -->
 | Tool | Feature | Page |
 | --- | --- | --- |
+| OpenAI Agents SDK | Steer an active agent run: Send updates or corrections to an agent while it is already running. | [guides/openai-agents-run-input-queue.md](guides/openai-agents-run-input-queue.md) |
 | Antigravity | Let the agent work while your laptop is closed: Run Antigravity on Google's computers, so a long task keeps going after you close your laptop. | [guides/antigravity-remote-agents.md](guides/antigravity-remote-agents.md) |
 | Antigravity | Run an agent on a schedule: Give Antigravity a task and a time, and it does the task every day or week without you. | [guides/antigravity-automations.md](guides/antigravity-automations.md) |
 | Claude API | Continue a long answer that got cut off: When a long answer hits a limit, continue from the same point instead of starting again. | [guides/claude-api-resumable-messages.md](guides/claude-api-resumable-messages.md) |

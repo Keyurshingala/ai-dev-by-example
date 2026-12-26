@@ -13,6 +13,7 @@ AI coding tools change every week, and their docs are long. Each page here says 
 <!-- guides:start -->
 | Guide | Tool | What it does | Checked | Tried |
 | --- | --- | --- | --- | --- |
+| [Steer an active agent run](skills/ai-dev-by-example/guides/openai-agents-run-input-queue.md) | OpenAI Agents SDK | Send updates or corrections to an agent while it is already running. | 2026-12-25 | Not yet |
 | [Let the agent work while your laptop is closed](skills/ai-dev-by-example/guides/antigravity-remote-agents.md) | Antigravity | Run Antigravity on Google's computers, so a long task keeps going after you close your laptop. | 2026-12-24 | Not yet |
 | [Run an agent on a schedule](skills/ai-dev-by-example/guides/antigravity-automations.md) | Antigravity | Give Antigravity a task and a time, and it does the task every day or week without you. | 2026-12-24 | Not yet |
 | [Continue a long answer that got cut off](skills/ai-dev-by-example/guides/claude-api-resumable-messages.md) | Claude API | When a long answer hits a limit, continue from the same point instead of starting again. | 2026-12-24 | Not yet |
