@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limit what Claude&#x27;s commands can touch (Claude Code)</title>
+<meta name="description" content="Put a fence around the shell commands Claude runs, so a mistake stays inside your project folder.">
+<meta property="og:title" content="Limit what Claude&#x27;s commands can touch (Claude Code)">
+<meta property="og:description" content="Put a fence around the shell commands Claude runs, so a mistake stays inside your project folder.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/claude-code-sandbox/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/claude-code-sandbox/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#ffbfad">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / Claude Code</p>
+<h1>Limit what Claude&#x27;s commands can touch</h1><p class="sum">Put a fence around the shell commands Claude runs, so a mistake stays inside your project folder.</p></div><img src="../../images/claude-code-sandbox.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>Claude runs shell commands to install packages, run tests and more. Normally those commands can change any file that you can change. A sandbox is a fence around them. Inside the fence, commands can write only to your project folder and a temporary folder. Claude Code can also ask you before a command connects to a new website.</p>
+<p>The sandbox is off until you turn it on.</p>
+<h2>How to start</h2>
+<ol>
+<li>On macOS, there is nothing to install. On Ubuntu or WSL2, run <code>sudo apt-get install bubblewrap socat</code> and restart Claude Code.</li>
+<li>Start Claude Code in your project and type <code>/sandbox</code>.</li>
+<li>Choose a mode and press Enter.</li>
+</ol>
+<h2>Real examples</h2>
+<h3>1. Answer fewer permission questions</h3>
+<p>You approve the same safe test commands all day. Open the sandbox menu:</p>
+<pre><code class="language-text">/sandbox
+</code></pre>
+<p>Pick <strong>Sandbox commands, with auto-allow</strong>. Claude Code now approves most sandboxed commands for you, and the fence still limits them. This helps in the Manual permission mode, where Claude Code asks you first.</p>
+<h3>2. Hide your tokens</h3>
+<p>Your npm login and your GitHub token are on the same computer as your code. Add this to <code>~/.claude/settings.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;sandbox&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;credentials&quot;: {
+      &quot;files&quot;: [{ &quot;path&quot;: &quot;~/.npmrc&quot;, &quot;mode&quot;: &quot;deny&quot; }],
+      &quot;envVars&quot;: [{ &quot;name&quot;: &quot;GITHUB_TOKEN&quot;, &quot;mode&quot;: &quot;deny&quot; }]
+    }
+  }
+}
+</code></pre>
+<p>Commands in the sandbox can no longer read either one.</p>
+<h3>3. Allow only the websites your project needs</h3>
+<p>Your project downloads packages from npm and nothing else. This setting allows npm and refuses every other site without asking:</p>
+<pre><code class="language-json">{
+  &quot;sandbox&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;network&quot;: {
+      &quot;allowedDomains&quot;: [&quot;registry.npmjs.org&quot;],
+      &quot;strictAllowlist&quot;: true
+    }
+  }
+}
+</code></pre>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>A blocked command can run again outside the fence.</strong> In auto mode, this can happen without asking you. To stop it, type <code>/sandbox</code> and turn on <strong>Strict sandbox mode</strong>.</li>
+<li><strong>It protects you from mistakes, not from attackers.</strong> For code you don't trust, run Claude Code in a container or a virtual machine.</li>
+<li><strong>It covers shell commands only.</strong> Claude's own Read tool can still open a file. Add a <code>Read</code> deny rule to block that too.</li>
+<li><strong>On Windows you need WSL2.</strong> The sandbox does not run on Windows directly.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/sandbox-setup">Set up Bash sandboxing</a></li>
+<li><a href="https://code.claude.com/docs/en/sandboxing">Bash sandboxing overview</a></li>
+<li><a href="https://code.claude.com/docs/en/changelog">Changelog</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>Sandboxed commands can no longer read saved SSH and cloud logins by default (version 2.1.341, December 9, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://code.claude.com/docs/en/sandbox-setup">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/claude-code-sandbox.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../codex-exec/"><img src="../../images/codex-exec.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Use Codex inside your own scripts</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

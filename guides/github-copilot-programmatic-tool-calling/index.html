@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let Copilot chain tool calls with code (GitHub Copilot)</title>
+<meta name="description" content="Copilot writes and runs a short script to make several tool calls in one turn, which saves time and tokens.">
+<meta property="og:title" content="Let Copilot chain tool calls with code (GitHub Copilot)">
+<meta property="og:description" content="Copilot writes and runs a short script to make several tool calls in one turn, which saves time and tokens.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/github-copilot-programmatic-tool-calling/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/github-copilot-programmatic-tool-calling/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#f4b8dc">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / GitHub Copilot</p>
+<h1>Let Copilot chain tool calls with code</h1><p class="sum">Copilot writes and runs a short script to make several tool calls in one turn, which saves time and tokens.</p></div><img src="../../images/github-copilot-programmatic-tool-calling.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>Usually Copilot makes one tool call at a time. It sends the result back to the AI model, and the model picks the next step. Each step takes a full round trip to the server.</p>
+<p>With programmatic tool calling, the model writes a short JavaScript program instead. Copilot runs that program locally in a safe runner. The program calls each tool, passes data between them, and returns one final answer. This saves time and keeps unneeded text out of your chat.</p>
+<h2>How to start</h2>
+<p>Turn the feature on in your tool:</p>
+<ol>
+<li><strong>Copilot CLI:</strong> in an active session, type <code>/settings programmaticToolCalling on</code> and press Enter.</li>
+<li><strong>VS Code:</strong> open Settings (<code>Ctrl+,</code> or <code>Cmd+,</code>), search for <code>programmaticToolCalling</code>, and check the box.</li>
+<li><strong>GitHub Copilot app:</strong> open Settings, search for <code>programmatic</code>, and switch on <strong>Programmatic tool calling</strong>.</li>
+</ol>
+<h2>Real examples</h2>
+<h3>1. Find broken links in documentation</h3>
+<p>You have dozens of markdown files and need to find links to files that do not exist. A normal prompt checks files one by one. Ask Copilot to use a program:</p>
+<pre><code class="language-text">Use a program to check every Markdown file in this repository for links to local files that do not exist. List only the broken links.
+</code></pre>
+<p>Copilot writes a short program that scans the files, tests each path, and returns the broken links in one reply.</p>
+<h3>2. Find the last person who commented on open bugs</h3>
+<p>You want to triage issues without reading every comment into your chat context. Send this prompt:</p>
+<pre><code class="language-text">Use a program to list the open issues labeled &quot;bug&quot; in this repository, and for each one, tell me who commented most recently.
+</code></pre>
+<p>The program fetches the issues, pulls the last comment for each one, and prints a compact summary.</p>
+<h3>3. Save the setting for Copilot CLI</h3>
+<p>To keep the feature on across every terminal session, save it in your personal settings file. Add this to <code>~/.copilot/settings.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;programmaticToolCalling&quot;: true
+}
+</code></pre>
+<p>Restart Copilot CLI or run <code>/restart</code> to apply the change.</p>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>You need a paid plan.</strong> The preview is available on all paid Copilot subscriptions.</li>
+<li><strong>Every prompt carries small overhead.</strong> Copilot adds the <code>run_program</code> tool definition to every turn while the setting is on.</li>
+<li><strong>Tool calls inside code still need approvals.</strong> If a tool call needs your permission, Copilot asks you before running it.</li>
+<li><strong>Programs cannot ask questions or call subagents.</strong> The code can only call tools that are already available in the session.</li>
+<li><strong>Use it for repetitive work.</strong> For simple one-step questions, direct tool calls are faster.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/programmatic-tool-calling">Programmatic tool calling for GitHub Copilot</a></li>
+<li><a href="https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/">Announcement</a></li>
+<li><a href="https://code.visualstudio.com/docs/agents/run/tools">Use tools with agents in Visual Studio Code</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>Programmatic tool calling is in public preview across Copilot CLI, the app, and VS Code (December 10, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/programmatic-tool-calling">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/github-copilot-programmatic-tool-calling.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../vercel-drives-files/"><img src="../../images/vercel-drives-files.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Read and change drive files without a sandbox</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

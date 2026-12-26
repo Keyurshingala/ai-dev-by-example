@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steer an active agent run (OpenAI Agents SDK)</title>
+<meta name="description" content="Send updates or corrections to an agent while it is already running.">
+<meta property="og:title" content="Steer an active agent run (OpenAI Agents SDK)">
+<meta property="og:description" content="Send updates or corrections to an agent while it is already running.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/openai-agents-run-input-queue/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/openai-agents-run-input-queue/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#f9e4b3">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / OpenAI Agents SDK</p>
+<h1>Steer an active agent run</h1><p class="sum">Send updates or corrections to an agent while it is already running.</p></div><img src="../../images/openai-agents-run-input-queue.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>Before, when an agent started running, you had to wait for it to finish. If the user changed their mind, you had to cancel the whole run. Now you can use <code>RunInputQueue</code>. A queue is a list that holds items in the order they arrive. It lets you send live messages into a running agent. You can add extra details or steer the agent to fix a mistake right away.</p>
+<h2>How to start</h2>
+<ol>
+<li>Install the SDK and create a <code>RunInputQueue</code>.</li>
+<li>Pass it in <code>run_config</code> when you start the run:</li>
+</ol>
+<pre><code class="language-python">from agents import Agent, RunInputQueue, Runner
+
+updates = RunInputQueue()
+agent = Agent(name=&quot;Writer&quot;, instructions=&quot;Write clear text.&quot;)
+
+result = Runner.run_streamed(
+    agent,
+    &quot;Draft a release note for version 2.0.&quot;,
+    run_config={&quot;input_queue&quot;: updates},
+)
+</code></pre>
+<ol start="3">
+<li>Call <code>updates.add_input()</code> or <code>updates.steer()</code> while the agent runs.</li>
+</ol>
+<h2>Real examples</h2>
+<h3>1. Correct an instruction right away</h3>
+<p>A user asks your agent to send an email at 9 AM. A second later, they realize the meeting is at 10 AM. Use <code>steer()</code> to interrupt the active request:</p>
+<pre><code class="language-python">import asyncio
+from agents import Agent, RunInputQueue, Runner
+
+async def main():
+    updates = RunInputQueue()
+    agent = Agent(name=&quot;Scheduler&quot;, instructions=&quot;Schedule calendar events.&quot;)
+
+    result = Runner.run_streamed(
+        agent,
+        &quot;Schedule the team sync for 9 AM tomorrow.&quot;,
+        run_config={&quot;input_queue&quot;: updates},
+    )
+
+    # Correct the time before the model finishes
+    updates.steer(&quot;Change the meeting time to 10 AM tomorrow.&quot;)
+
+    async for event in result.stream_events():
+        pass
+
+    print(result.final_output)
+
+asyncio.run(main())
+</code></pre>
+<p>The runner interrupts the current model call if safe. It repeats the request with your correction included.</p>
+<h3>2. Add extra details without interrupting</h3>
+<p>The user asks for a summary of a long incident log. While the agent reads the log, the user shares a ticket ID. Use <code>add_input()</code> so the agent gets the note on its next turn:</p>
+<pre><code class="language-python">import asyncio
+from agents import Agent, RunInputQueue, Runner
+
+async def main():
+    updates = RunInputQueue()
+    agent = Agent(name=&quot;Support&quot;, instructions=&quot;Analyze incident logs.&quot;)
+
+    result = Runner.run_streamed(
+        agent,
+        &quot;Summarize the outage that started at midnight.&quot;,
+        run_config={&quot;input_queue&quot;: updates},
+    )
+
+    # Add extra context for the next turn
+    updates.add_input(&quot;Include ticket INC-402 in the summary.&quot;)
+
+    async for event in result.stream_events():
+        pass
+
+    print(result.final_output)
+
+asyncio.run(main())
+</code></pre>
+<p>The current step finishes first. Then the runner sends the ticket note to the model.</p>
+<h3>3. Check for leftover messages after the run</h3>
+<p>If a run stops or hits a turn limit, some queued messages might remain unread. Check <code>pending_input</code> after the run:</p>
+<pre><code class="language-python"># Check if any messages were not picked up
+remaining = updates.pending_input
+if remaining:
+    print(f&quot;Messages waiting for next run: {len(remaining)}&quot;)
+    for message in remaining:
+        print(f&quot;- {message}&quot;)
+</code></pre>
+<p>You can save these leftover messages and send them in the next user turn.</p>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>Interrupted requests still count toward your turn limit.</strong> When <code>steer()</code> interrupts a model call, that call still counts toward <code>max_turns</code>.</li>
+<li><strong>The model provider may bill you for interrupted calls.</strong> Even if an interrupted call did not finish, the provider can still charge for it.</li>
+<li><strong>Steering does not stop a tool that already started.</strong> If a tool is already running on your server, the SDK lets that tool finish.</li>
+<li><strong>The queue has size limits.</strong> One queue holds at most 64 messages and 64 kilobytes of text. Exceeding either limit raises a <code>UserError</code>.</li>
+<li><strong>Nested agents do not inherit the queue.</strong> If an agent calls another agent as a tool, that sub-agent does not see the queue.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://openai.github.io/openai-agents-python/running_agents/#send-input-to-an-active-run">Running Agents</a></li>
+<li><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK repository</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>RunInputQueue lets you steer or add input to an active agent run (December 24, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 25, 2026. Compared with the official docs on December 25, 2026. The examples have not been run yet.</p>
+<p><a href="https://openai.github.io/openai-agents-python/running_agents/#send-input-to-an-active-run">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/openai-agents-run-input-queue.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../antigravity-remote-agents/"><img src="../../images/antigravity-remote-agents.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Let the agent work while your laptop is closed</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

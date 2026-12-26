@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Continue a long answer that got cut off (Claude API)</title>
+<meta name="description" content="When a long answer hits a limit, continue from the same point instead of starting again.">
+<meta property="og:title" content="Continue a long answer that got cut off (Claude API)">
+<meta property="og:description" content="When a long answer hits a limit, continue from the same point instead of starting again.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/claude-api-resumable-messages/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/claude-api-resumable-messages/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#ffcdad">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / Claude API</p>
+<h1>Continue a long answer that got cut off</h1><p class="sum">When a long answer hits a limit, continue from the same point instead of starting again.</p></div><img src="../../images/claude-api-resumable-messages.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>Every API request has a limit on length and time. Before, a long answer could stop in the middle of a sentence, and you had to join the pieces yourself. Now the API can pause and give you a token. A token here is a short code that marks where the answer stopped. You send it back, and Claude continues from that point.</p>
+<h2>How to start</h2>
+<p>The easy way is the Python SDK. Add one helper, and it sends the token back for you:</p>
+<pre><code class="language-python">from anthropic import Anthropic, BetaAutoResumeMiddleware
+
+client = Anthropic(middleware=[BetaAutoResumeMiddleware(max_resumes=3)])
+</code></pre>
+<p><code>max_resumes=3</code> means it will continue at most three times.</p>
+<h2>Real examples</h2>
+<h3>1. Write a long document in one go</h3>
+<p>You want a full user manual, and it is too long for one response. Use the client from above:</p>
+<pre><code class="language-python">with client.beta.messages.stream(
+    model=&quot;claude-opus-5-6&quot;,
+    max_tokens=32768,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a complete user manual for our app. Notes: ...&quot;}],
+) as stream:
+    manual = stream.get_final_message()
+
+print(manual.stop_details)
+</code></pre>
+<p>You get one complete message, even if it took several requests. Check <code>stop_details</code> to see if it still ended early.</p>
+<h3>2. Do it without the SDK helper</h3>
+<p>You use another language, or you want full control. Send the beta header <code>anthropic-beta: resumption-2026-10-08</code> and switch the feature on in the request body:</p>
+<pre><code class="language-json">{
+  &quot;model&quot;: &quot;claude-opus-5-6&quot;,
+  &quot;max_tokens&quot;: 32768,
+  &quot;messages&quot;: [{ &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a complete user manual for our app.&quot; }],
+  &quot;resumption&quot;: { &quot;type&quot;: &quot;enabled&quot; }
+}
+</code></pre>
+<p>If the answer pauses, the response has a token in <code>stop_details.resumption</code>. Add the finished blocks to <code>messages</code> as one assistant message. Then send the request again with the token:</p>
+<pre><code class="language-json">&quot;resumption&quot;: { &quot;type&quot;: &quot;enabled&quot;, &quot;token&quot;: &quot;PASTE_THE_TOKEN&quot; }
+</code></pre>
+<h3>3. Stop now and finish later</h3>
+<p>Your nightly job has to end at 6am, but the report is not finished. Save three things: the messages you sent, the finished blocks and the token. Here, <code>paused</code> is the response that stopped early.</p>
+<pre><code class="language-python">saved = {
+    &quot;messages&quot;: messages,
+    &quot;finished_blocks&quot;: [block.model_dump() for block in paused.content],
+    &quot;token&quot;: paused.stop_details.resumption.token,
+}
+</code></pre>
+<p>Continue within 24 hours. After that, the token no longer works.</p>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>Every request costs money.</strong> When you continue, the earlier output is counted again as input. Always set a limit, like <code>max_resumes</code>.</li>
+<li><strong>Short answers may not get a token.</strong> The feature is made for long ones.</li>
+<li><strong>It is a beta feature.</strong> It works with Claude Opus 4.8 and with Claude 5 and newer models.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/resumption">Resumable Messages</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/resumption-pricing">Pricing</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting">Troubleshooting</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>Resumable Messages are in beta (December 22, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/resumption">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/claude-api-resumable-messages.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../claude-code-sandbox/"><img src="../../images/claude-code-sandbox.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Limit what Claude&#x27;s commands can touch</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

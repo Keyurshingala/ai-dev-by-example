@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use Codex inside your own scripts (Codex)</title>
+<meta name="description" content="Run Codex as one terminal command, so scripts and other tools can use its answer.">
+<meta property="og:title" content="Use Codex inside your own scripts (Codex)">
+<meta property="og:description" content="Run Codex as one terminal command, so scripts and other tools can use its answer.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/codex-exec/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/codex-exec/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#c0ecd7">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / Codex</p>
+<h1>Use Codex inside your own scripts</h1><p class="sum">Run Codex as one terminal command, so scripts and other tools can use its answer.</p></div><img src="../../images/codex-exec.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>Usually you open Codex and chat with it. With <code>codex exec</code>, you give it one task in one command. Codex does the task, prints the final answer and closes. This lets you save the answer to a file or send it to another tool.</p>
+<h2>How to start</h2>
+<p>Open a terminal inside a Git repository and run:</p>
+<pre><code class="language-bash">codex exec &quot;explain what this project does in five short sentences&quot;
+</code></pre>
+<h2>Real examples</h2>
+<h3>1. Ask why the build failed</h3>
+<p>An Android build prints hundreds of lines, and the real error is hard to see. Send all of it to Codex:</p>
+<pre><code class="language-bash">./gradlew assembleDebug 2&gt;&amp;1 | codex exec &quot;find the real cause of this build failure and suggest the smallest fix&quot; &gt; build-help.md
+</code></pre>
+<p>Codex reads the build output together with your question. The answer is saved in <code>build-help.md</code>.</p>
+<h3>2. Write release notes</h3>
+<pre><code class="language-bash">codex exec &quot;write release notes for the last 10 commits, for users who are not developers&quot; &gt; release-notes.md
+</code></pre>
+<p>Read the file before you publish it.</p>
+<h3>3. Review first, then fix</h3>
+<p>First ask for a review. Codex can't change your files here, because it is read-only by default.</p>
+<pre><code class="language-bash">codex exec --effort high &quot;review the last commit and list any bugs&quot;
+</code></pre>
+<p><code>--effort high</code> asks the model to think harder. It costs more time, so save it for work like this.</p>
+<p>If you agree with the list, continue the same session and allow edits:</p>
+<pre><code class="language-bash">codex exec --sandbox workspace-write resume --last &quot;fix the bugs you listed&quot;
+</code></pre>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>Don't set your API key for a whole CI job.</strong> Other steps in that job could read it. On GitHub, use the official Codex GitHub Action.</li>
+<li><strong>It works only inside a Git repository.</strong> To run it somewhere else, add <code>--skip-git-repo-check</code>.</li>
+<li><strong>The <code>--effort</code> option is very new.</strong> The docs page does not list it yet, but <code>codex exec --help</code> does. You need version 0.180.0 or newer.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://learn.chatgpt.com/docs/non-interactive-mode">Non-interactive mode</a></li>
+<li><a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-exec">All codex exec options</a></li>
+<li><a href="https://learn.chatgpt.com/docs/changelog">Changelog</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>You can set how hard the model thinks with the new --effort option (version 0.180.0, December 23, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://learn.chatgpt.com/docs/non-interactive-mode">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/codex-exec.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../github-app-without-private-key/"><img src="../../images/github-app-without-private-key.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Use a GitHub App without storing its private key</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

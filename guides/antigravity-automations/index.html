@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run an agent on a schedule (Antigravity)</title>
+<meta name="description" content="Give Antigravity a task and a time, and it does the task every day or week without you.">
+<meta property="og:title" content="Run an agent on a schedule (Antigravity)">
+<meta property="og:description" content="Give Antigravity a task and a time, and it does the task every day or week without you.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-automations/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-automations/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#b3dbf9">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / Antigravity</p>
+<h1>Run an agent on a schedule</h1><p class="sum">Give Antigravity a task and a time, and it does the task every day or week without you.</p></div><img src="../../images/antigravity-automations.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>An automation is a task that Antigravity repeats for you. You write the task once in normal words. You also say when it should run, like "every Monday at 9am". Antigravity then starts the agent at that time and gives you the result.</p>
+<h2>How to start</h2>
+<ol>
+<li>Type <code>/automation</code> in the message box, followed by the task and the time.</li>
+<li>Answer the short questions the agent asks.</li>
+<li>Say yes when it offers a test run. This saves the permissions the task needs.</li>
+<li>Open the <strong>Automations</strong> tab and turn it on. New automations start paused.</li>
+</ol>
+<h2>Real examples</h2>
+<h3>1. Keep an Android app up to date</h3>
+<p>Your app's libraries get old, and nobody remembers to look.</p>
+<pre><code class="language-text">/automation every Friday at 4pm, check the Gradle dependencies in this project for newer stable versions. For each one, show the current version, the new version and a link to the release notes. Do not change any files.
+</code></pre>
+<p>The last sentence matters. It keeps this task a report, not an edit.</p>
+<h3>2. Find broken tests before your team does</h3>
+<pre><code class="language-text">/automation every night at 11pm, run the unit tests. If any fail, name each failed test and explain the likely cause. Do not fix anything.
+</code></pre>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>Your computer must be on</strong> for an automation that runs on your computer. Automations in the cloud run even when it is off, but they need Google AI Pro, Google AI Ultra or a paid work plan.</li>
+<li><strong>Skipping the test run can break the first real run.</strong> Commands you have not approved are refused, because nobody is there to say yes.</li>
+<li><strong>It uses the Flash model by default.</strong> For harder work, open the automation and pick Pro.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://antigravity.google/docs/commands/automation/">Automation command</a></li>
+<li><a href="https://antigravity.google/docs/remote-agents/#automations-and-swarm">Which plans include cloud automations</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>Automations can continue in the same conversation instead of starting fresh each time (December 3, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://antigravity.google/docs/commands/automation/">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/antigravity-automations.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../claude-api-resumable-messages/"><img src="../../images/claude-api-resumable-messages.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Continue a long answer that got cut off</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let the agent work while your laptop is closed (Antigravity)</title>
+<meta name="description" content="Run Antigravity on Google&#x27;s computers, so a long task keeps going after you close your laptop.">
+<meta property="og:title" content="Let the agent work while your laptop is closed (Antigravity)">
+<meta property="og:description" content="Run Antigravity on Google&#x27;s computers, so a long task keeps going after you close your laptop.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-remote-agents/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-remote-agents/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#c0ceed">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / Antigravity</p>
+<h1>Let the agent work while your laptop is closed</h1><p class="sum">Run Antigravity on Google&#x27;s computers, so a long task keeps going after you close your laptop.</p></div><img src="../../images/antigravity-remote-agents.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>Normally the agent runs on your computer. If you close the lid, it stops. A remote agent runs on a computer at Google instead. You can start a task on your laptop, close it, and read the result on your phone.</p>
+<h2>How to start</h2>
+<ol>
+<li>Open <a href="https://antigravity.google.com/">antigravity.google.com</a>, or open the app and change <strong>This Computer</strong> to <strong>Remote</strong> in the message box.</li>
+<li>Make a new project, choose <strong>Remote</strong>, then <strong>Add Resource</strong>, and pick your GitHub repository.</li>
+<li>Send your task.</li>
+</ol>
+<h2>Real examples</h2>
+<h3>1. Fix a bug from your phone</h3>
+<p>A user reports a bug while you are on the bus. Open the Antigravity app on your phone, choose <strong>Remote</strong>, pick the repository and branch, and send:</p>
+<pre><code class="language-text">The login button does nothing when the email field is empty. Find out why, fix it and add a test. Then show me the changes.
+</code></pre>
+<p>Your phone gets an alert when the agent needs you or has finished. The app needs Android 14 or iOS 26, or newer.</p>
+<h3>2. Give a slow laptop a big job</h3>
+<p>Your laptop is old, and the full test suite makes it freeze. Start a remote session from the terminal:</p>
+<pre><code class="language-bash">agy --remote-agent
+</code></pre>
+<p>Then send the task:</p>
+<pre><code class="language-text">Run the full test suite. Group the failures by cause and tell me which cause to fix first.
+</code></pre>
+<h3>3. Install your tools automatically</h3>
+<p>Every remote conversation starts on a clean computer. Without help, the agent installs your packages again and again. Add this file to your repository as <code>.agents/environment.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;install&quot;: &quot;npm ci&quot;
+}
+</code></pre>
+<p>Use your own install command in place of <code>npm ci</code>. If you are not sure what to write, type <code>/env-setup</code> and let the agent work it out.</p>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>It does not ask before running commands.</strong> The default setting is Always proceed (Turbo). To be asked before sensitive actions, choose <strong>Request Review</strong> in <strong>Settings &gt; Permissions</strong>.</li>
+<li><strong>Do not put API keys in your code.</strong> Save them as <strong>Network secrets</strong> in the project settings. The agent can then use a key without seeing it.</li>
+<li><strong>Schedules are separate.</strong> The free plan includes remote agents but not cloud schedules.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://antigravity.google/docs/remote-agents/">Remote Agents</a></li>
+<li><a href="https://antigravity.google/docs/changelog/">Changelog</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>Remote Agents now work on every personal Google plan, including the free one (December 22, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://antigravity.google/docs/remote-agents/">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/antigravity-remote-agents.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../antigravity-automations/"><img src="../../images/antigravity-automations.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Run an agent on a schedule</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

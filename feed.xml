@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AI Dev by Example</title>
+  <id>https://keyurshingala.github.io/ai-dev-by-example/</id>
+  <link href="https://keyurshingala.github.io/ai-dev-by-example/"/>
+  <link rel="self" href="https://keyurshingala.github.io/ai-dev-by-example/feed.xml"/>
+  <author><name>AI Dev by Example</name></author>
+  <updated>2026-12-25T00:00:00Z</updated>
+  <entry>
+    <title>OpenAI Agents SDK: Steer an active agent run</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/openai-agents-run-input-queue/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/openai-agents-run-input-queue/"/>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Send updates or corrections to an agent while it is already running.</summary>
+  </entry>
+  <entry>
+    <title>Antigravity: Let the agent work while your laptop is closed</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-remote-agents/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-remote-agents/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Run Antigravity on Google&#x27;s computers, so a long task keeps going after you close your laptop.</summary>
+  </entry>
+  <entry>
+    <title>Antigravity: Run an agent on a schedule</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-automations/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/antigravity-automations/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Give Antigravity a task and a time, and it does the task every day or week without you.</summary>
+  </entry>
+  <entry>
+    <title>Claude API: Continue a long answer that got cut off</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/claude-api-resumable-messages/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/claude-api-resumable-messages/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>When a long answer hits a limit, continue from the same point instead of starting again.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code: Limit what Claude&#x27;s commands can touch</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/claude-code-sandbox/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/claude-code-sandbox/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Put a fence around the shell commands Claude runs, so a mistake stays inside your project folder.</summary>
+  </entry>
+  <entry>
+    <title>Codex: Use Codex inside your own scripts</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/codex-exec/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/codex-exec/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Run Codex as one terminal command, so scripts and other tools can use its answer.</summary>
+  </entry>
+  <entry>
+    <title>GitHub: Use a GitHub App without storing its private key</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/github-app-without-private-key/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/github-app-without-private-key/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Let a GitHub Actions workflow act as your GitHub App, with no private key saved in secrets.</summary>
+  </entry>
+  <entry>
+    <title>GitHub Copilot: Let Copilot chain tool calls with code</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/github-copilot-programmatic-tool-calling/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/github-copilot-programmatic-tool-calling/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Copilot writes and runs a short script to make several tool calls in one turn, which saves time and tokens.</summary>
+  </entry>
+  <entry>
+    <title>Vercel: Read and change drive files without a sandbox</title>
+    <id>https://keyurshingala.github.io/ai-dev-by-example/guides/vercel-drives-files/</id>
+    <link href="https://keyurshingala.github.io/ai-dev-by-example/guides/vercel-drives-files/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>Read, upload, and update files in an agent storage drive directly, without keeping a sandbox virtual machine running.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read and change drive files without a sandbox (Vercel)</title>
+<meta name="description" content="Read, upload, and update files in an agent storage drive directly, without keeping a sandbox virtual machine running.">
+<meta property="og:title" content="Read and change drive files without a sandbox (Vercel)">
+<meta property="og:description" content="Read, upload, and update files in an agent storage drive directly, without keeping a sandbox virtual machine running.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/vercel-drives-files/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/vercel-drives-files/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#c1ebeb">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / Vercel</p>
+<h1>Read and change drive files without a sandbox</h1><p class="sum">Read, upload, and update files in an agent storage drive directly, without keeping a sandbox virtual machine running.</p></div><img src="../../images/vercel-drives-files.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>AI agents run code inside cloud sandboxes. To keep files across agent runs, you attach a storage drive to the sandbox. Before this update, reading or changing drive files required booting a full sandbox. Now you can read, write, and list drive files directly from your terminal or code. This lets you prepare files before an agent runs, or download results after it finishes.</p>
+<h2>How to start</h2>
+<ol>
+<li>Install the latest Vercel CLI: <code>npm install -g vercel@latest</code>.</li>
+<li>Sign in and link your project: run <code>vercel login</code> and then <code>vercel link</code>.</li>
+<li>List your drives to find your drive name: <code>vercel drives ls</code>.</li>
+</ol>
+<h2>Real examples</h2>
+<h3>1. Upload input files before an agent runs</h3>
+<p>You want to seed task instructions and starter files before launching an agent sandbox. Upload the local file with the CLI:</p>
+<pre><code class="language-bash">printf 'Ship the quarterly report\n' &gt; todo.txt
+vercel drives files upload workspace-cache /notes/todo.txt --file todo.txt
+</code></pre>
+<p>The CLI uploads the file, flushes the drive to save it, and prints the new revision.</p>
+<h3>2. Download results after an agent finishes</h3>
+<p>The agent completed its task and shut down its sandbox. Download the output report directly to your computer:</p>
+<pre><code class="language-bash">vercel drives files download workspace-cache /notes/report.md
+</code></pre>
+<p>The file downloads to your current folder without starting or paying for a sandbox.</p>
+<h3>3. Update files from code with the SDK</h3>
+<p>Your backend service prepares files before triggering an autonomous agent run. Use the JavaScript SDK to create a folder and save a file:</p>
+<pre><code class="language-typescript">import { Drive } from '@vercel/drives';
+
+const drive = await Drive.get({ name: 'workspace-cache' });
+await drive.fs.mkdir('/notes', { recursive: true });
+await drive.fs.writeFile('/notes/todo.txt', 'Ship the report\n');
+const { revision } = await drive.fs.flush();
+console.log(revision);
+</code></pre>
+<p>The SDK creates the directory, writes the file, saves the pending changes, and prints the revision ID.</p>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>One direct write can be up to 3.5 MiB.</strong> To move larger directories or collections, import a tar archive with <code>vercel drives import</code> instead.</li>
+<li><strong>Writes stay pending until you flush the drive.</strong> In the JavaScript SDK or REST API, call <code>flush()</code> to save your changes. Unflushed changes can be lost if the drive stops taking writes.</li>
+<li><strong>You cannot write while a sandbox uses the drive.</strong> A running sandbox that mounts the drive read-write locks it. The filesystem API returns an error until the sandbox detaches the drive.</li>
+<li><strong>Mounting as a local folder requires Linux.</strong> The <code>vercel drives mount</code> command needs FUSE 3 (<code>fuse3</code>) on Linux. It does not work on macOS or Windows yet.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://vercel.com/docs/drives/files">Read and Write Drive Files</a></li>
+<li><a href="https://vercel.com/docs/drives">Vercel Drives Overview</a></li>
+<li><a href="https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox">Vercel Drives Changelog</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>The Drives filesystem API and CLI let you access drive files without mounting them in a sandbox (December 23, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://vercel.com/docs/drives/files">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/vercel-drives-files.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../openai-agents-run-input-queue/"><img src="../../images/openai-agents-run-input-queue.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Steer an active agent run</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use a GitHub App without storing its private key (GitHub)</title>
+<meta name="description" content="Let a GitHub Actions workflow act as your GitHub App, with no private key saved in secrets.">
+<meta property="og:title" content="Use a GitHub App without storing its private key (GitHub)">
+<meta property="og:description" content="Let a GitHub Actions workflow act as your GitHub App, with no private key saved in secrets.">
+<meta property="og:url" content="https://keyurshingala.github.io/ai-dev-by-example/guides/github-app-without-private-key/">
+<link rel="canonical" href="https://keyurshingala.github.io/ai-dev-by-example/guides/github-app-without-private-key/">
+<link rel="alternate" type="application/atom+xml" title="AI Dev by Example" href="../../feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body>
+<nav class="band site" aria-label="Site"><div class="in"><a href="../../">AI Dev by Example</a><a href="../../#guides">Guides</a><a href="https://github.com/Keyurshingala/ai-dev-by-example">GitHub</a></div></nav>
+<main>
+<article style="--tc:#c3b4f8">
+<header class="band top"><div class="in"><div><p class="tool"><a href="../../">All guides</a> / GitHub</p>
+<h1>Use a GitHub App without storing its private key</h1><p class="sum">Let a GitHub Actions workflow act as your GitHub App, with no private key saved in secrets.</p></div><img src="../../images/github-app-without-private-key.svg" width="640" height="400" alt=""></div></header>
+<div class="band"><div class="in post"><div class="body"><section><h2>What it is</h2>
+<p>A workflow sometimes needs to reach another repository. Many teams use a GitHub App for this. Until now, you had to save the app's private key as a secret and replace it from time to time. If the key leaked, anyone could act as your app.</p>
+<p>Now you can tell the app to trust one workflow. When that workflow runs, GitHub gives it a short-lived token. There is no key to store.</p>
+<h2>How to start</h2>
+<ol>
+<li>Ask an organization owner to add a <strong>workload federation policy</strong> to the app. They need the repository, the workflow file, the branch and the events, such as <code>push</code>.</li>
+<li>Save the app's client ID as a variable named <code>APP_CLIENT_ID</code>.</li>
+<li>Change your workflow as shown in the first example.</li>
+</ol>
+<h2>Real examples</h2>
+<h3>1. Remove the key from a workflow you already have</h3>
+<p>Delete the <code>private-key</code> line and add the <code>id-token: write</code> permission:</p>
+<pre><code class="language-yaml">jobs:
+  my-job:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+</code></pre>
+<p>When every workflow has moved, delete the old key from your secrets.</p>
+<h3>2. Open an issue in another repository</h3>
+<p>After each release, you want a reminder in your docs repository. Install the app on that repository and let it write issues. Then name the repository in the token step and use the token:</p>
+<pre><code class="language-yaml">      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          owner: ${{ github.repository_owner }}
+          repositories: docs
+      - run: gh issue create --repo &quot;$GITHUB_REPOSITORY_OWNER/docs&quot; --title &quot;Update the docs for the new release&quot; --body &quot;A new version is out.&quot;
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+</code></pre>
+<h3>3. Give the token less power</h3>
+<p>The token can do everything the app can do. If this job only reads files, say so:</p>
+<pre><code class="language-yaml">        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          permission-contents: read
+</code></pre>
+</section><section class="watch-out"><h2>Watch out</h2>
+<ul>
+<li><strong>It is for organizations only.</strong> The app must be private and belong to your organization.</li>
+<li><strong>One policy covers one workflow file on one branch.</strong> An app can have up to 10 policies.</li>
+<li><strong>Use <code>client-id</code>, not <code>app-id</code>.</strong> The older <code>app-id</code> input still needs the private key.</li>
+<li><strong>A 401 error usually means the policy does not match.</strong> Compare the repository, the file and the branch.</li>
+</ul>
+</section><section><h2>Official docs</h2>
+<ul>
+<li><a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps">Workload federation for GitHub Apps</a></li>
+<li><a href="https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/">Announcement</a></li>
+</ul></section></div>
+<aside><h2>What is new</h2><p>GitHub Apps can now trust a workflow directly, in public preview (December 18, 2026).</p>
+<h2>How fresh it is</h2><p>Added December 24, 2026. Compared with the official docs on December 24, 2026. The examples have not been run yet.</p>
+<p><a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps">Read the official docs</a></p>
+<p><a href="https://github.com/Keyurshingala/ai-dev-by-example/blob/main/skills/ai-dev-by-example/guides/github-app-without-private-key.md">See this guide on GitHub</a></p></aside></div></div>
+</article>
+<nav class="band next" aria-label="Next guide"><a class="in" href="../github-copilot-programmatic-tool-calling/"><img src="../../images/github-copilot-programmatic-tool-calling.svg" width="640" height="400" alt=""><div><span>Next guide</span><strong>Let Copilot chain tool calls with code</strong></div></a></nav>
+</main>
+<footer class="band"><div class="in">Every guide links to the official docs. Found a mistake? <a href="https://github.com/Keyurshingala/ai-dev-by-example/issues/new">Open an issue</a></div></footer>
+</body>
+</html>
